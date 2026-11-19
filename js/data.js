@@ -103,21 +103,20 @@ window.PORTFOLIO = {
       ["PyTorch Geometric · GCN / GAT", ["graphmind"]], ["TensorFlow / Keras · Bi-GRU", ["moodalyx"]],
       ["scikit-learn", ["creditcompass", "graphmind"]], ["XGBoost", ["creditcompass"]], ["ONNX Runtime", ["graphmind"]] ] },
     { group: "LLMs, agents & retrieval", items: [
-      ["LangChain agents & chains", ["scholaryx", "verbalyx"]], ["OpenAI API · function calling", ["scholaryx", "kalpana", "chatbot"]], ["Mistral API", ["verbalyx"]],
-      ["Tavily search", ["scholaryx"]], ["Chroma + sentence-transformers", ["verbalyx", "chatbot"]], ["BM25 + reciprocal rank fusion", ["chatbot"]], ["Whisper speech-to-text", ["verbalyx", "kalpana"]],
-      ["Image & video generation · Gemini, Kling, OpenAI TTS", ["kalpana"]], ["Server-Sent Events streaming", ["kalpana"]] ] },
+      ["LangChain agents & chains", ["scholaryx", "verbalyx"]], ["OpenAI API", ["scholaryx", "kalpana", "chatbot"]], ["Mistral API", ["verbalyx"]],
+      ["Tavily search", ["scholaryx"]], ["Chroma + sentence-transformers", ["verbalyx", "chatbot"]], ["BM25 + reciprocal rank fusion", ["chatbot"]], ["Whisper speech-to-text", ["verbalyx", "kalpana"]], ["Gemini API", ["kalpana"]], ["Kling AI video", ["kalpana"]] ] },
     { group: "Evaluation & experiments", items: [
       ["Calibration · Brier · ECE", ["creditcompass", "moodalyx"]], ["Macro-F1 · per-class error analysis", ["moodalyx", "graphmind"]],
       ["Word error rate", ["verbalyx"]], ["Citation cross-check", ["scholaryx"]] ] },
     { group: "Engineering & deployment", items: [
       ["FastAPI", ["graphmind", "scholaryx", "moodalyx", "creditcompass", "verbalyx", "kalpana", "chatbot"]], ["Docker · Hugging Face Spaces", ["graphmind", "scholaryx", "moodalyx", "creditcompass", "verbalyx", "kalpana"]],
-      ["Public-demo hardening · rate limits, caps, SSRF guard", ["scholaryx", "kalpana"]],
-      ["Automated tests (unittest / pytest)", ["scholaryx", "verbalyx", "chatbot"]], ["Vanilla JS interfaces", ["graphmind", "scholaryx", "moodalyx", "creditcompass", "verbalyx", "kalpana"]] ] }
+      ["Automated tests (unittest / pytest)", ["scholaryx", "verbalyx", "chatbot"]], ["Vanilla JS research interfaces", ["graphmind", "scholaryx", "moodalyx", "creditcompass", "verbalyx", "kalpana"]], ["Server-Sent Events streaming", ["kalpana"]] ] }
   ],
 
   /* Certificates shown in the Experience section (all inspected; no issuer verification link checked). */
   certificates: [
-    { f: "bitsom-pm-generative-agentic-ai.jpg", t: "BITSoM · Product Management with Generative & Agentic AI", cap: "BITS School of Management, Centre for Executive and Professional Development · Product Management with Generative & Agentic AI · 4 Dec 2025 – 5 Jul 2026" },
+    { f: "iitr-codeforge-hackathon.jpg", t: "1st place · CodeForge hackathon, IIT Roorkee", cap: "Scaler × CEC IIT Roorkee · Certificate of Participation, CodeForge hackathon, IIT Roorkee Campus Immersion, Nov 2026. Team B.A.P — 1st place." },
+    { f: "iitr-advanced-ai-engineering.jpg", t: "Advanced AI Engineering · IIT Roorkee × Scaler", cap: "IIT Roorkee, Continuing Education Centre × Scaler · Certificate, Advanced AI Engineering programme (online), Jul – Sep 2026." },
     { f: "sih-2026-internal.jpg", t: "1st rank · internal hackathon for SIH 2026", cap: "Universal AI University · Certificate of Achievement, internal hackathon for Smart India Hackathon 2026. The 1st rank is ticked by hand on a printed 1st / 2nd / 3rd line." },
     { f: "aicell-training-vertical.jpg", t: "AI Cell · Training Vertical", cap: "Universal AI University, AI Cell · Certificate of Appreciation, member of the AI Training Program Vertical, academic year 2025–26." },
     { f: "aicell-calling-agent-session.jpg", t: "AI Cell · AI Calling Agent session", cap: "Universal AI University, AI Cell · Certificate of Participation, session “Build Your Own AI Calling Agent”, 20 Feb 2026." },
@@ -128,17 +127,16 @@ window.PORTFOLIO = {
 
   /* Journey: only dated, documented milestones. */
   milestones: [
+    { t: "May 2025", h: "First build — VidSnap AI", p: "A Flask app that turns images and a script into a short vertical video with ElevenLabs text-to-speech and ffmpeg.", tag: "Building", ev: "checked", src: "Project folder admin/VidSnapAI, files dated 8 May 2025" },
     { t: "Jul 2025", h: "Began B.Tech in AI & ML", p: "Universal AI University, School of AI & Future Technologies, Karjat. Expected 2029.", tag: "Learning", ev: "checked", src: "Course schedule from 15 Jul 2025; résumé; offer letter" },
     { t: "Oct 2025 – Mar 2026", h: "AI Training Program Vertical, AI Cell", p: "Event documentation for “AI Tools for Hackathon” and “Build Your Own AI Calling Agent” (20 Feb 2026). Certificate of Appreciation for the 2025–26 academic year.", tag: "Contributing", ev: "checked", src: "AI Cell certificates of appreciation and participation, inspected; AI Cell event report", img: "assets/certs/aicell-training-vertical.jpg", alt: "AI Cell certificate of appreciation for membership of the AI Training Program Vertical, 2025–26" },
     { t: "Dec 2025", h: "AI in Village – Smart Project", p: "Collected community feedback in villages around Karjat in Light of Life Trust’s Smart Programme (Environment), 9–11 Dec 2025; SMART Award certificate of participation from the university, 12 Dec 2025.", tag: "Contributing", ev: "checked", src: "Light of Life Trust and UAi SMART Award certificates, inspected", img: "assets/certs/light-of-life-smart-programme.jpg", alt: "Light of Life Trust certificate of participation in the Smart Programme (Environment), 9–11 December 2025" },
-    { t: "Dec 2025 – Jul 2026", h: "Product Management with Generative & Agentic AI — BITSoM", p: "Programme completed at BITS School of Management, Centre for Executive and Professional Development.", tag: "Learning", ev: "checked", src: "Certificate PDF inspected", img: "assets/certs/bitsom-pm-generative-agentic-ai.jpg", alt: "BITSoM certificate of completion, Product Management with Generative & Agentic AI, 4 December 2025 to 5 July 2026" },
     { t: "May – Jul 2026", h: "AI Intern, AI Cell", p: "Built a university-information chatbot: MiniLM + Chroma and BM25 retrieval fused by reciprocal rank fusion, intent routing, cited answers, FastAPI, tests.", tag: "Building", ev: "checked", src: "Offer letter (4 May – 14 Jul 2026); internship report; repository", img: "assets/artifacts/aicell-chatbot-answer.jpg", alt: "The AI Cell chatbot answering a fee question with three cited university sources" },
-    { t: "Jun 2026 →", h: "Advanced AI Engineering, IIT Roorkee × Scaler", p: "In progress.", tag: "Learning · ongoing", ev: "self", src: "Self-reported; no certificate yet", open: true },
-    { t: "Jul – Oct 2026", h: "Five ML systems, deployed and re-evaluated", p: "GraphMind, Scholaryx, Moodalyx, CreditCompass, Verbalyx — each deployed as a live system with tests, re-evaluated on held-out data, and published with its limits.", tag: "Building", ev: "verified", src: "Repositories, re-evaluation scripts, live demos" },
+    { t: "Jul – Sep 2026", h: "Advanced AI Engineering, IIT Roorkee × Scaler", p: "Online programme, completed Sep 2026. Campus immersion at IIT Roorkee Continuing Education Centre in Nov 2026.", tag: "Learning", ev: "checked", src: "Certificate inspected (IIT Roorkee CEC × Scaler)", img: "assets/certs/iitr-advanced-ai-engineering.jpg", alt: "IIT Roorkee × Scaler certificate for Advanced AI Engineering programme" },
+    { t: "Nov 2026", h: "1st place — CodeForge hackathon, IIT Roorkee", p: "Scaler × IIT Roorkee Campus Immersion. Team B.A.P-(Build-Automate-Push).", tag: "Award", ev: "checked", src: "CodeForge participation certificate inspected; on-site presentation slides listing team B.A.P as winner", img: "assets/certs/iitr-codeforge-hackathon.jpg", alt: "Scaler × CEC IIT Roorkee CodeForge hackathon participation certificate" },
+    { t: "2026", h: "Six ML systems, deployed and re-evaluated", p: "GraphMind, Scholaryx, Moodalyx, CreditCompass, Verbalyx, Kalpana — each began from a public tutorial and was extended, with AI coding assistants, into a live system with tests and documented limits.", tag: "Building", ev: "verified", src: "Repositories, re-evaluation scripts, live demos" },
     { t: "Sep 2026", h: "1st of 24 teams — internal SIH 2026 round", p: "Team Regnum Carya; role: research & development. Explainable-AI design for diabetic-retinopathy screening.", tag: "Award", ev: "checked", src: "Certificate of Achievement inspected (1st rank ticked); team count from a LinkedIn post", img: "assets/certs/sih-2026-internal.jpg", alt: "Universal AI University certificate of achievement for 1st rank in the internal hackathon for Smart India Hackathon 2026" },
     { t: "Sep 2026", h: "Generative AI Mastermind — Outskill", p: "Certificate of completion.", tag: "Learning", ev: "checked", src: "Certificate PDF inspected", img: "assets/certs/outskill-generative-ai-mastermind.jpg", alt: "Outskill certificate of completion for Generative AI Mastermind" },
-    { t: "Oct 2026", h: "Kalpana, deployed", p: "A multimodal studio for text, voice, images and video, live on Hugging Face Spaces with public-demo limits.", tag: "Building", ev: "verified", src: "Live Space and repository" },
-    { t: "Oct 2026 →", h: "Building Aivanta", p: "Verified research to cited reports, video and audio, with two human approval gates. In progress.", tag: "Building · ongoing", ev: "checked", src: "Project repositories and evaluation docs" },
     { t: "Oct 2026 →", h: "Industry Outreach Associate, AI ConnectX", p: "Part-time student initiative.", tag: "Contributing · ongoing", ev: "self", src: "LinkedIn (self-reported)", open: true },
   ],
 
@@ -150,6 +148,7 @@ window.PORTFOLIO = {
       { id: "moodalyx", label: "Moodalyx", kind: "project" },
       { id: "creditcompass", label: "CreditCompass", kind: "project" },
       { id: "verbalyx", label: "Verbalyx", kind: "project" },
+      { id: "kalpana", label: "Kalpana", kind: "project" },
       { id: "chatbot", label: "AI Cell chatbot", kind: "role" },
       { id: "gnn", label: "Graph learning", kind: "method" },
       { id: "agents", label: "LLM agents", kind: "method" },
@@ -158,14 +157,16 @@ window.PORTFOLIO = {
       { id: "calib", label: "Calibration", kind: "method" },
       { id: "eval", label: "Evaluation", kind: "method" },
       { id: "speech", label: "Speech", kind: "method" },
-      { id: "deploy", label: "Deployment", kind: "method" }
+      { id: "deploy", label: "Deployment", kind: "method" },
+      { id: "multimodal", label: "Multimodal gen", kind: "method" }
     ],
     edges: [
-      ["graphmind", "gnn"], ["graphmind", "eval"], ["graphmind", "deploy"], 
+      ["graphmind", "gnn"], ["graphmind", "eval"], ["graphmind", "deploy"],
       ["scholaryx", "agents"], ["scholaryx", "eval"], ["scholaryx", "deploy"],
       ["moodalyx", "nlp"], ["moodalyx", "calib"], ["moodalyx", "eval"], ["moodalyx", "deploy"],
       ["creditcompass", "calib"], ["creditcompass", "eval"], ["creditcompass", "deploy"],
       ["verbalyx", "rag"], ["verbalyx", "speech"], ["verbalyx", "deploy"],
+      ["kalpana", "multimodal"], ["kalpana", "agents"], ["kalpana", "speech"], ["kalpana", "deploy"],
       ["chatbot", "rag"], ["chatbot", "deploy"]
     ]
   }
