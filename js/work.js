@@ -1,4 +1,4 @@
-/* Work: six equal "figure spreads". Each project keeps its own visual form (graph · pipeline · text ·
+/* Work: four equal "figure spreads". Each project keeps its own visual form (graph · pipeline · text ·
    probability against a threshold · stage timings), all drawn in the same ink + one accent. */
 (() => {
   "use strict";
@@ -8,43 +8,36 @@
   const INK = css("--ink"), INK3 = css("--ink-3"), RULE = css("--rule-2"), ACC = css("--accent");
 
   const meta = {
+    pagarsaathi: { dom: "Voice AI · social impact", fig: "8 workers, 3 sites", q: "Can a worker who was paid short find out, by speaking, exactly how much is owed?" },
     graphmind: { dom: "Graph learning · node classification", fig: "0.792 accuracy", q: "Can 140 labelled papers and their citation links classify 2,708?" },
     scholaryx: { dom: "LLM agents · tool use", fig: "42.7 s per run", q: "Can a fixed chain of agents write a sourced report — and show every step?" },
-    moodalyx: { dom: "NLP · sequence classification", fig: "0.880 macro-F1", q: "What does a sequence model read in a sentence — and where does it fail?" },
     creditcompass: { dom: "Tabular ML · calibration", fig: "0.953 ROC-AUC", q: "Can a default probability be taken at face value?" },
-    verbalyx: { dom: "Speech · retrieval-augmented generation", fig: "4.5% WER", q: "Can you question a recording and check the answer against what was said?" },
-    kalpana: { dom: "Multimodal GenAI · tool calling", fig: "4 AI providers", q: "Can one model decide when to talk, draw or animate — and keep working when a provider fails?" }
   };
 
-  // contents index in the hero — the six systems, equal weight
+  // contents index in the hero — the four systems, equal weight
   $("#contents").innerHTML = D.systems.map((s) => `
     <li><a href="#p-${s.id}" data-project="${s.id}"><span class="c-n">${s.n}</span><span class="c-name">${esc(s.name)}<span class="c-dom">${esc(meta[s.id].dom)}</span></span><span class="c-fig">${esc(meta[s.id].fig)}</span></a></li>`).join("");
 
   const figure = {
+    pagarsaathi: `<div class="fig-top"><span class="label">Worked example · Python does the sum</span></div>
+      <p class="kp-prompt"><span>Worker</span> “Six days this week, ₹5,000 a week, seven hours of overtime at ₹500, ₹3,000 taken as an advance.”</p>
+      <dl class="cc-inputs ps-sum"><div><dt>6 days × ₹833</dt><dd>₹4,998</dd></div><div><dt>7 h × ₹500</dt><dd>₹3,500</dd></div><div><dt>Earned</dt><dd>₹8,498</dd></div><div><dt>Advance</dt><dd>− ₹3,000</dd></div></dl>
+      <p class="cc-out">Read back, confirmed with “haan” → still owed <b>₹5,498</b></p>
+      <p class="cc-note">Then the worker chooses: a WhatsApp request, a complaint draft for the labour office, or save the sealed case.</p>`,
     graphmind: `<div class="fig-top"><span class="label">Cora · 200-paper neighbourhood of paper 1358</span><button class="btn-line" type="button" data-act="pass">Pass messages</button></div>
       <canvas class="gm-canvas" role="img" aria-label="Citation graph of 200 Cora papers around paper 1358, shaded by true topic"></canvas>`,
     scholaryx: `<div class="fig-top"><span class="label">One measured run · gpt-4o-mini</span><button class="btn-line" type="button" data-act="run">Replay at 8×</button></div>
       <div class="pipe"></div><p class="pipe-total"><b class="sx-total">0.0 s</b> of 42.7 s · 5,897 tokens · $0.0018</p>`,
-    moodalyx: `<div class="fig-top"><span class="label">Live API output</span><div class="tabs md-tabs" role="tablist" aria-label="Example sentences"></div></div>
-      <p class="md-text" aria-live="polite"></p><div class="md-bars"></div><p class="md-note"></p>`,
     creditcompass: `<div class="fig-top"><span class="label">Live API output</span><div class="tabs cc-tabs" role="tablist" aria-label="Example applicants"></div></div>
       <dl class="cc-inputs"></dl>
       <div class="cc-scale" aria-hidden="true"><div class="cc-track"><span class="cc-thr"></span><span class="cc-needle"></span></div><div class="cc-ticks"><span>0</span><span>0.5</span><span>1</span></div></div>
       <p class="cc-out" aria-live="polite"></p><p class="cc-note">A statistical estimate from one public dataset — not a credit score or a lending decision.</p>`,
-    verbalyx: `<div class="fig-top"><span class="label">One 88 s synthetic meeting</span><button class="btn-line" type="button" data-act="ask">Ask again</button></div>
-      <div class="vx-stages"></div>
-      <div class="vx-qa"><p class="vx-q"><span>Question</span><b></b></p><p class="vx-a"><span>Answer</span><b></b></p><p class="vx-ev"><span>Evidence</span><i></i></p></div>`,
-    kalpana: `<div class="fig-top"><span class="label">Generated in the recorded run · Motion Preview</span></div>
-      <video class="kp-out" src="recordings/kalpana-output.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Paper boat on a lake at sunrise, the video Kalpana generated in the recorded run"></video>
-      <p class="kp-prompt"><span>Prompt</span> “A paper boat drifting across a calm lake at sunrise, gentle ripples, soft golden light, slow camera push-in.”</p>`
   };
   const caption = {
+    pagarsaathi: "The example from the pitch demo. The model marks which words are numbers; it never adds anything up.",
     graphmind: "Shade = true topic; hover a paper to read it. Passing messages shows what two GCN layers see: two hops.",
     scholaryx: "Four stages in a fixed order. Stage times are measured from one live run on the topic “CRISPR gene editing”.",
-    moodalyx: "Three sentences sent to the live model on 17 Oct 2026, including one it gets confidently wrong.",
-    creditcompass: "Two applicants sent to the live model on 17 Oct 2026; the needle is the predicted default probability.",
-    verbalyx: "Stage times measured on a Mac; the question was answered on the hosted demo, with the passage it used.",
-    kalpana: "The video Kalpana made on the live Space on 29 Oct 2026: an AI image with an ffmpeg camera move, 13.4 s from prompt to file."
+    creditcompass: "Two applicants sent to the live model on 17 Oct 2026; the needle is the predicted default probability."
   };
 
   $("#work-list").innerHTML = D.systems.map((s, i) => `
@@ -62,8 +55,8 @@
         </div>
         <div class="w-links">
           <a class="link-arrow" href="${s.demo}" target="_blank" rel="noopener">Live demo ↗</a>
-          <a class="link-arrow" href="${s.repo}" target="_blank" rel="noopener">Source ↗</a>
-          <button class="link-arrow" type="button" data-video="${s.id}">Recorded run</button>
+          ${s.repo ? `<a class="link-arrow" href="${s.repo}" target="_blank" rel="noopener">Source ↗</a>` : ""}
+          ${s.video ? `<a class="link-arrow" href="${s.video}" target="_blank" rel="noopener">Demo video ↗</a>` : `<button class="link-arrow" type="button" data-video="${s.id}">Recorded run</button>`}
         </div>
       </div>
       <figure class="fig enter">
@@ -154,29 +147,6 @@
     if (motion) revealOnEnter([st], () => run()); else run();
   })();
 
-  /* Moodalyx — real probabilities, including a confident mistake */
-  (() => {
-    const st = $(".stage-moodalyx"), tabs = $(".md-tabs", st), text = $(".md-text", st), bars = $(".md-bars", st), note = $(".md-note", st);
-    const L = E.live.moodalyx, labels = ["sadness", "joy", "love", "anger", "fear", "surprise"];
-    tabs.innerHTML = L.map((x, i) => `<button role="tab" aria-selected="${i === 0}" data-i="${i}">${i === 2 ? "Failure" : `Example ${i + 1}`}</button>`).join("");
-    bars.innerHTML = labels.map((l) => `<div class="md-row" data-l="${l}"><span>${l}</span><span class="md-track"><i></i></span><b>0.000</b></div>`).join("");
-    function show(i) {
-      const x = L[i];
-      $$("button", tabs).forEach((b, j) => b.setAttribute("aria-selected", String(j === i)));
-      text.textContent = `“${x.text}”`;
-      note.textContent = i === 2 ? "Wrong, and confident: a happy sentence labelled “fear” at 0.79. It predicts a dataset label, not anyone’s emotional state." : `Predicted “${x.label}” with probability ${x.confidence.toFixed(3)}.`;
-      note.classList.toggle("is-fail", i === 2);
-      labels.forEach((l, j) => {
-        const row = $(`[data-l=${l}]`, bars), p = x.probs[l] || 0;
-        row.classList.toggle("top", l === x.label && i !== 2); row.classList.toggle("fail", i === 2 && l === x.label);
-        if (motion) { M.animate($("i", row), { scaleX: p }, { duration: .7, delay: j * .04, ease: T.ease }); countUp($("b", row), p, { dec: 3 }); }
-        else { $("i", row).style.transform = `scaleX(${p})`; $("b", row).textContent = p.toFixed(3); }
-      });
-    }
-    tabs.addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) show(+b.dataset.i); });
-    if (motion) revealOnEnter([st], () => show(0)); else show(0);
-  })();
-
   /* CreditCompass — probability against the decision threshold */
   (() => {
     const st = $(".stage-creditcompass"), tabs = $(".cc-tabs", st), inputs = $(".cc-inputs", st), out = $(".cc-out", st), needle = $(".cc-needle", st), L = E.live.creditcompass;
@@ -194,20 +164,4 @@
     needle.style.left = "0%"; show(0);
   })();
 
-  /* Verbalyx — measured stages, then the real question and its evidence */
-  (() => {
-    const st = $(".stage-verbalyx"), wrap = $(".vx-stages", st), S = E.verbalyx.stages, max = 27.1, qa = E.verbalyx.qa;
-    wrap.innerHTML = S.map(([n, d, sec]) => `<div class="vx-row"><span class="vx-n">${esc(n)}</span><span class="vx-d">${esc(d)}</span><span class="vx-track"><i data-w="${sec ? sec / max : 0}"></i></span><b>${sec ? sec.toFixed(1) + " s" : "on demand"}</b></div>`).join("");
-    const qEl = $(".vx-q b", st), aEl = $(".vx-a b", st), evEl = $(".vx-ev i", st);
-    const grow = () => $$(".vx-track i", wrap).forEach((b, i) => { const v = +b.dataset.w; if (motion) M.animate(b, { scaleX: [0, v] }, { duration: .9, delay: i * .1, ease: T.ease }); else b.style.transform = `scaleX(${v})`; });
-    let tk = 0;
-    function ask() {
-      const my = ++tk; qEl.textContent = ""; aEl.textContent = ""; evEl.textContent = "";
-      if (!motion) { qEl.textContent = qa.q; aEl.textContent = qa.a; evEl.textContent = qa.evidence; return; }
-      const type = (el, s, k, next) => { if (my !== tk) return; el.textContent = s.slice(0, k); if (k < s.length) setTimeout(() => type(el, s, k + 1, next), 20); else next && setTimeout(next, 300); };
-      type(qEl, qa.q, 0, () => type(aEl, qa.a, 0, () => { evEl.textContent = qa.evidence; }));
-    }
-    $("[data-act=ask]", st).addEventListener("click", ask);
-    if (motion) revealOnEnter([st], () => { grow(); setTimeout(ask, 700); }); else { grow(); ask(); }
-  })();
 })();

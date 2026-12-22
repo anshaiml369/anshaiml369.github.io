@@ -3,19 +3,19 @@
 window.PORTFOLIO = {
   systems: [
     {
-      id: "graphmind", n: "01", name: "GraphMind",
-      field: "Graph neural networks · node classification",
-      line: "Classifies 2,708 research papers into seven topics from their words and citation links, and lets you explore each paper’s neighbourhood.",
+      id: "pagarsaathi", n: "01", name: "PagarSaathi",
+      field: "Voice AI · social impact",
+      line: "Helps a daily-wage worker say what happened, in their own language, and find out exactly how much pay is still owed.",
       metrics: [
-        { v: "0.792", k: "test accuracy, 1,000 papers", ev: "checked", src: "live re-evaluation on the Space" },
-        { v: "0.782", k: "macro-F1", ev: "checked", src: "live re-evaluation on the Space" },
-        { v: "0.678", k: "same model, links replaced by self-loops", ev: "checked", src: "live re-evaluation on the Space" }
+        { v: "8", k: "workers tried it in person, 3 sites", ev: "checked", src: "field log and site videos, 5 and 8 Dec 2026" },
+        { v: "1,349", k: "automated tests passing", ev: "verified", src: "full test run without API keys, 22 Dec 2026" },
+        { v: "69 / 100", k: "conversations right, live AI run", ev: "checked", src: "one sampled run, before fixes; rules-only path: 100 / 100, re-run 22 Dec 2026" }
       ],
-      demo: "https://anshag-graphmind.hf.space/", repo: "https://github.com/anshaiml369/graphmind",
-      problem: "Semi-supervised node classification on the Cora citation graph: only 140 of 2,708 papers are labelled.",
-      method: "Two-layer GCN (PyTorch Geometric) on the standard Cora split, exported to ONNX and served with FastAPI. Added a graph explorer, an edge experiment and live re-evaluation.",
-      limits: "One dataset, one split, one training run. The self-loop comparison removes links only at prediction time, not in training.",
-      tags: ["PyTorch Geometric", "GCN", "ONNX", "FastAPI"]
+      demo: "https://pagarsaathi.up.railway.app/?mode=scripted", video: "https://youtu.be/gl4-iW8rMZs",
+      problem: "Daily-wage work is agreed by word of mouth. When the pay comes up short, the worker often cannot say by how much, and every formal route starts by asking for numbers.",
+      method: "Speech-to-text (Sarvam) → an LLM (OpenAI) that only tags what the worker said → a read-back the worker must confirm → plain Python does every sum. The case is sealed with a SHA-256 hash, and the worker can send a WhatsApp request, copy a labour-office complaint draft or save the case. If the model fails, written rules take over.",
+      limits: "Eight people is a check, not a study: the field sessions are on video, but the results were not scored, so no success rate is claimed. Nine languages are offered; four have been through a live AI conversation, and no native speaker has reviewed them. It drafts messages and complaints; it files nothing and cannot guarantee payment.",
+      tags: ["OpenAI API", "Speech-to-text", "Flask", "Hindi · Marathi · Gujarati"]
     },
     {
       id: "scholaryx", n: "02", name: "Scholaryx",
@@ -33,19 +33,19 @@ window.PORTFOLIO = {
       tags: ["LangChain", "OpenAI", "Tavily", "FastAPI"]
     },
     {
-      id: "moodalyx", n: "03", name: "Moodalyx",
-      field: "Natural language processing · recurrent networks",
-      line: "Predicts which of six emotion labels a short English sentence most resembles, with the full probability distribution.",
+      id: "graphmind", n: "03", name: "GraphMind",
+      field: "Graph neural networks · node classification",
+      line: "Classifies 2,708 research papers into seven topics from their words and citation links, and lets you explore each paper’s neighbourhood.",
       metrics: [
-        { v: "0.921", k: "accuracy, 2,000 test sentences", ev: "checked", src: "re-evaluation of the saved model" },
-        { v: "0.880", k: "macro-F1", ev: "checked", src: "re-evaluation of the saved model" },
-        { v: "0.048", k: "expected calibration error", ev: "checked", src: "re-evaluation of the saved model" }
+        { v: "0.792", k: "test accuracy, 1,000 papers", ev: "checked", src: "live re-evaluation on the Space" },
+        { v: "0.782", k: "macro-F1", ev: "checked", src: "live re-evaluation on the Space" },
+        { v: "0.678", k: "same model, links replaced by self-loops", ev: "checked", src: "live re-evaluation on the Space" }
       ],
-      demo: "https://anshag-moodalyx.hf.space/", repo: "https://github.com/anshaiml369/moodalyx",
-      problem: "Six-class, imbalanced classification of short English text (dair-ai/emotion): joy has 695 test sentences, surprise only 66.",
-      method: "Embedding → two bidirectional GRU layers (TensorFlow/Keras), served with FastAPI using exactly the evaluation preprocessing. Re-evaluated with per-class metrics, calibration and error analysis.",
-      limits: "The test split was used for early stopping, so the score is optimistic. Weakest on surprise and love. It predicts a dataset label, not anyone’s emotional state, and can be confidently wrong.",
-      tags: ["TensorFlow", "Bi-GRU", "Calibration", "FastAPI"]
+      demo: "https://anshag-graphmind.hf.space/", repo: "https://github.com/anshaiml369/graphmind",
+      problem: "Semi-supervised node classification on the Cora citation graph: only 140 of 2,708 papers are labelled.",
+      method: "Two-layer GCN (PyTorch Geometric) on the standard Cora split, exported to ONNX and served with FastAPI. Added a graph explorer, an edge experiment and live re-evaluation.",
+      limits: "One dataset, one split, one training run. The self-loop comparison removes links only at prediction time, not in training.",
+      tags: ["PyTorch Geometric", "GCN", "ONNX", "FastAPI"]
     },
     {
       id: "creditcompass", n: "04", name: "CreditCompass",
@@ -61,36 +61,6 @@ window.PORTFOLIO = {
       method: "Imputation + one-hot encoding → XGBoost (randomised search, 150 candidates × 5 folds) → sigmoid calibration. The interface shows the observed default rate among similar held-out applicants and a one-feature sensitivity tool.",
       limits: "One public dataset of undocumented origin. No fairness audit. Not a credit score or lending decision.",
       tags: ["XGBoost", "scikit-learn", "Calibration", "FastAPI"]
-    },
-    {
-      id: "verbalyx", n: "05", name: "Verbalyx",
-      field: "Speech recognition · retrieval-augmented generation",
-      line: "Answers questions about what was said in a recording, and shows the transcript passages behind every answer.",
-      metrics: [
-        { v: "4.5%", k: "word error rate, one 88 s meeting", ev: "checked", src: "single synthetic test recording" },
-        { v: "3 / 3", k: "questions answered correctly", ev: "checked", src: "one attribution error noted" },
-        { v: "55 s", k: "hosted analysis of that meeting", ev: "verified", src: "live run on the Space, 14 Oct 2026" }
-      ],
-      demo: "https://anshag-verbalyx.hf.space/", repo: "https://github.com/anshaiml369/verbalyx",
-      problem: "Long recordings are slow to search. Produce a usable written record and answer specific questions — verifiably.",
-      method: "ffmpeg → Whisper “small” transcription → Mistral summary, actions and decisions → MiniLM embeddings in Chroma → answers grounded in the four most relevant chunks. Fixed a bug that let answers draw on previously analysed recordings.",
-      limits: "Evaluated on one synthetic recording only. No timestamps or speaker labels. The public demo accepts uploads up to 10 minutes, 10 analyses a day.",
-      tags: ["Whisper", "Mistral", "Chroma", "RAG"]
-    },
-    {
-      id: "kalpana", n: "06", name: "Kalpana",
-      field: "Multimodal generative AI · tool calling",
-      line: "One studio for text, voice, images and video: a chat that sees and speaks and decides by itself when to draw or animate, and a video studio that writes and renders multi-scene stories.",
-      metrics: [
-        { v: "1.9 s", k: "streamed chat answer, recorded run", ev: "verified", src: "recorded run on the live Space, 29 Oct 2026" },
-        { v: "11.6 s", k: "image the model chose to draw itself", ev: "verified", src: "recorded run on the live Space, 29 Oct 2026 (tool call)" },
-        { v: "4", k: "AI providers behind one interface", ev: "checked", src: "repository: OpenAI, Groq, Gemini, Kling" }
-      ],
-      demo: "https://anshag-kalpana.hf.space/", repo: "https://github.com/anshaiml369/kalpana",
-      problem: "Most generative-AI demos do one thing. Put chat, voice, image and video generation behind one interface where the model decides which tool to use, and keep it working when a provider fails or runs out of credits.",
-      method: "FastAPI back end: gpt-5.4-mini chat streamed over Server-Sent Events with function calling (generate_image, generate_video); Groq Whisper speech-to-text and OpenAI text-to-speech; Gemini images with an OpenAI fallback; Kling video with an ffmpeg Motion Preview fallback; background video jobs with live progress; MoviePy joins multi-scene stories with a narrator. Hand-built HTML/CSS/JS front end. Dockerised on Hugging Face Spaces behind a public-demo guard: per-visitor limits, daily caps, private galleries and 6-hour cleanup.",
-      limits: "No quality evaluation of the generated media yet. The Kling account currently has no credits, so the hosted demo makes Motion Preview videos (an AI image with a camera move) rather than generated footage. Limits and the job queue live in memory on one server.",
-      tags: ["Function calling", "SSE streaming", "Gemini · Kling", "Docker"]
     }
   ],
 

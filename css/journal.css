@@ -195,7 +195,7 @@ main { position: relative; z-index: 1; }
 .ring figure:not(.front) { filter: brightness(.55) saturate(.7); }
 .motion-off .ring-stage { display: none; }
 .contents { width: 100%; }
-.contents ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, 1fr); border-top: 1px solid var(--rule); }
+.contents ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--rule); }
 .contents a { display: grid; gap: 4px; padding: 14px 14px 10px 0; text-decoration: none; border-bottom: 2px solid transparent; transition: border-color var(--t-fast), opacity var(--t-fast); }
 .motion-on .contents a { opacity: .5; }
 .contents a:hover, .contents a.on, .contents a:focus-visible { opacity: 1; border-bottom-color: var(--accent); }
@@ -485,7 +485,7 @@ body.lens :where([data-ev])::after { content: attr(data-src); display: block; wi
   .hero-switch { position: static; margin-top: 28px; }
   .sw-card { flex: 1; min-width: 0; }
   .contents ol { grid-template-columns: 1fr 1fr; }
-  .motion-on .contents ol { grid-template-columns: repeat(5, 1fr); }
+  .motion-on .contents ol { grid-template-columns: repeat(4, 1fr); }
   .motion-on .contents .c-dom, .motion-on .contents .c-fig { display: none; }
   .motion-on .contents .c-name { font-size: 16px; }
   .ring-stage { --r: 46vw; }
@@ -522,3 +522,11 @@ body.lens :where([data-ev])::after { content: attr(data-src); display: block; wi
 .kp-out { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 10px; border: 1px solid var(--rule); background: var(--paper); }
 .kp-prompt { margin-top: 12px; color: var(--ink-2); font-size: 15px; }
 .kp-prompt span { font: 500 11.5px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); margin-right: 8px; }
+
+/* PagarSaathi accent */
+.sw-card[data-project="pagarsaathi"] { --accent: #2dd4bf; }
+.ring figure[data-project="pagarsaathi"].front { border-color: #2dd4bf; }
+[data-project="pagarsaathi"] { --accent: #2dd4bf; --accent-soft: #0c2a27; }
+.contents a[data-project="pagarsaathi"]:hover, .contents a[data-project="pagarsaathi"].on { border-bottom-color: #2dd4bf; }
+.contents a[data-project="pagarsaathi"] .c-n { color: #2dd4bf; }
+.ps-sum { margin-top: 20px; }

@@ -1,5 +1,5 @@
 /* FX (v7 "cinema"): intro curtain · 3D graph orb behind the name · giant word that grows on scroll ·
-   system switcher card · 3D ring of the six systems turned by scroll · tilt cards · cursor spotlight ·
+   system switcher card · 3D ring of the four systems turned by scroll · tilt cards · cursor spotlight ·
    scroll progress · drawn timeline. Motion off → everything renders once, flat and static. */
 (() => {
   "use strict";
@@ -116,14 +116,15 @@
   const ring = $("#ring"), sysSec = $("#systems"), links = $$("#contents a");
   ring.innerHTML = D.systems.map((s, i) => `<figure style="--n:${i}" data-href="#p-${s.id}" data-project="${s.id}"><img src="assets/posters/${s.id}.jpg?v=3" alt="" loading="lazy"><figcaption>${B.esc(s.name)}<span>${s.n}</span></figcaption></figure>`).join("");
   const figs = $$("figure", ring);
-  ring.style.setProperty("--count", figs.length);
+  const STEP = Math.min(60, 360 / figs.length); // four cards sit 60° apart so the neighbours stay in view
+  ring.style.setProperty("--count", 360 / STEP);
   ring.addEventListener("click", (e) => { const f = e.target.closest("figure"); if (f) B.scrollTo(f.dataset.href); });
   let front = -1;
   if (motion) scene((s) => {
     const r = sysSec.getBoundingClientRect();
     if (r.bottom < 0 || r.top > s.vh) return;
     const p = clamp(-r.top / (r.height - s.vh), 0, 1), n = figs.length;
-    ring.style.setProperty("--ry", `${(-p * 360 * (n - 1) / n).toFixed(2)}deg`);
+    ring.style.setProperty("--ry", `${(-p * STEP * (n - 1)).toFixed(2)}deg`);
     ring.style.setProperty("--rx", `${(-12 + p * 8 + s.vel * .08).toFixed(2)}deg`);
     const f = Math.round(p * (n - 1));
     if (f !== front) { front = f; figs.forEach((g, i) => g.classList.toggle("front", i === f)); links.forEach((a, i) => a.classList.toggle("on", i === f)); }
