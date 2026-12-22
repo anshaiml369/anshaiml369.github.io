@@ -32,10 +32,8 @@ jobs:
             echo "$name: HTTP $code (attempts: $attempt)"
             [ "$ok" = 1 ] || down=1
           done <<'LIST'
-          GraphMind https://anshag-graphmind.hf.space/health
-          CreditCompass https://anshag-creditcompass.hf.space/openapi.json
-          Moodalyx https://anshag-moodalyx.hf.space/health
-          Scholaryx https://anshag-scholaryx.hf.space/api/health
-          Verbalyx https://anshag-verbalyx.hf.space/api/health
+          GraphMind https://graphmind-production-c865238f.up.railway.app/health
+          CreditCompass https://creditcompass-production.up.railway.app/
+          Scholaryx https://scholaryx-production.up.railway.app/api/health
           LIST
           exit $down

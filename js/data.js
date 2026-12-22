@@ -26,7 +26,7 @@ window.PORTFOLIO = {
         { v: "$0.002", k: "OpenAI cost per run", ev: "checked", src: "measured token usage, two runs" },
         { v: "5 / 5", k: "cited URLs found in sources", ev: "checked", src: "citation cross-check, both runs" }
       ],
-      demo: "https://anshag-scholaryx.hf.space/", repo: "https://github.com/anshaiml369/scholaryx",
+      demo: "https://scholaryx-production.up.railway.app/", repo: "https://github.com/anshaiml369/scholaryx",
       problem: "Gather recent web material on a free-text topic, read a source in depth, and write a structured report — with each step’s inputs and outputs visible.",
       method: "Search agent (Tavily) → reader agent (scraping) → writer chain → critic chain, all gpt-4o-mini via LangChain. Added a live workbench, per-stage timing, measured cost, a citation cross-check, usage limits and SSRF protection, covered by 11 tests.",
       limits: "Only two measured runs — not a benchmark. Strictly sequential: the critique does not feed back into the report. Live runs use paid APIs and are limited to 20 a day.",
@@ -41,7 +41,7 @@ window.PORTFOLIO = {
         { v: "0.782", k: "macro-F1", ev: "checked", src: "live re-evaluation on the Space" },
         { v: "0.678", k: "same model, links replaced by self-loops", ev: "checked", src: "live re-evaluation on the Space" }
       ],
-      demo: "https://anshag-graphmind.hf.space/", repo: "https://github.com/anshaiml369/graphmind",
+      demo: "https://graphmind-production-c865238f.up.railway.app/", repo: "https://github.com/anshaiml369/graphmind",
       problem: "Semi-supervised node classification on the Cora citation graph: only 140 of 2,708 papers are labelled.",
       method: "Two-layer GCN (PyTorch Geometric) on the standard Cora split, exported to ONNX and served with FastAPI. Added a graph explorer, an edge experiment and live re-evaluation.",
       limits: "One dataset, one split, one training run. The self-loop comparison removes links only at prediction time, not in training.",
@@ -56,7 +56,7 @@ window.PORTFOLIO = {
         { v: "0.910", k: "PR-AUC (21.6% defaults)", ev: "checked", src: "held-out re-evaluation" },
         { v: "0.052", k: "Brier score (base 0.169)", ev: "checked", src: "held-out re-evaluation" }
       ],
-      demo: "https://anshag-creditcompass.hf.space/", repo: "https://github.com/anshaiml369/creditcompass",
+      demo: "https://creditcompass-production.up.railway.app/", repo: "https://github.com/anshaiml369/creditcompass",
       problem: "Imbalanced binary classification where accuracy misleads: always predicting “no default” would be about 78% accurate and catch nothing.",
       method: "Imputation + one-hot encoding → XGBoost (randomised search, 150 candidates × 5 folds) → sigmoid calibration. The interface shows the observed default rate among similar held-out applicants and a one-feature sensitivity tool.",
       limits: "One public dataset of undocumented origin. No fairness audit. Not a credit score or lending decision.",
@@ -79,7 +79,7 @@ window.PORTFOLIO = {
       ["Calibration · Brier · ECE", ["creditcompass", "moodalyx"]], ["Macro-F1 · per-class error analysis", ["moodalyx", "graphmind"]],
       ["Word error rate", ["verbalyx"]], ["Citation cross-check", ["scholaryx"]] ] },
     { group: "Engineering & deployment", items: [
-      ["FastAPI", ["graphmind", "scholaryx", "moodalyx", "creditcompass", "verbalyx", "kalpana", "chatbot"]], ["Docker · Hugging Face Spaces", ["graphmind", "scholaryx", "moodalyx", "creditcompass", "verbalyx", "kalpana"]],
+      ["FastAPI", ["graphmind", "scholaryx", "moodalyx", "creditcompass", "verbalyx", "kalpana", "chatbot"]], ["Docker · Railway", ["graphmind", "scholaryx", "moodalyx", "creditcompass", "verbalyx", "kalpana"]],
       ["Automated tests (unittest / pytest)", ["scholaryx", "verbalyx", "chatbot"]], ["Vanilla JS research interfaces", ["graphmind", "scholaryx", "moodalyx", "creditcompass", "verbalyx", "kalpana"]], ["Server-Sent Events streaming", ["kalpana"]] ] }
   ],
 
