@@ -3,7 +3,7 @@
 window.PORTFOLIO = {
   systems: [
     {
-      id: "pagarsaathi", n: "01", name: "PagarSaathi",
+      id: "pagarsaathi", n: "01", name: "PagaarSaathi",
       field: "Voice AI · social impact",
       line: "Helps a daily-wage worker say what happened, in their own language, and find out exactly how much pay is still owed.",
       metrics: [

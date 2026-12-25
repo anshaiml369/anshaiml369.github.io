@@ -523,7 +523,7 @@ body.lens :where([data-ev])::after { content: attr(data-src); display: block; wi
 .kp-prompt { margin-top: 12px; color: var(--ink-2); font-size: 15px; }
 .kp-prompt span { font: 500 11.5px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); margin-right: 8px; }
 
-/* PagarSaathi accent */
+/* PagaarSaathi accent */
 .sw-card[data-project="pagarsaathi"] { --accent: #2dd4bf; }
 .ring figure[data-project="pagarsaathi"].front { border-color: #2dd4bf; }
 [data-project="pagarsaathi"] { --accent: #2dd4bf; --accent-soft: #0c2a27; }
